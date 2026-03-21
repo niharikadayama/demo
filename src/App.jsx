@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Provider } from "react-redux";
 import store from "./store";
 import ScreenShareContainer from "./components/ScreenShareContainer/ScreenShareContainer";
@@ -7,6 +7,8 @@ import ControlBar from "./components/ControlBar/ControlBar";
 import "./styles/app.css";
 
 function App() {
+  const screenShareRef = useRef(null);
+
   return (
     <Provider store={store}>
       <div className="app">
@@ -28,10 +30,10 @@ function App() {
             minHeight: 0,
           }}
         >
-          <ControlBar />
+          <ControlBar screenShareRef={screenShareRef} />
           <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
-            <ScreenShareContainer />
-            <ToolPanel />
+            <ScreenShareContainer ref={screenShareRef} />
+            <ToolPanel screenShareRef={screenShareRef} />
           </div>
         </main>
       </div>

@@ -21,5 +21,8 @@ export const setDrawingState = annotationActions.setDrawingState;
 export const updateCanvasScale = canvasActions.updateScale;
 export const updateCanvasDimensions = canvasActions.updateDimensions;
 export const clearAnnotations = canvasActions.clearAnnotations;
+export const addToHistory = canvasActions.addToHistory;
+export const undo = canvasActions.undo;
+export const redo = canvasActions.redo;
 
 export { screenShareActions, annotationActions, canvasActions };

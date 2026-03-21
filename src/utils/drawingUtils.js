@@ -27,10 +27,7 @@ export const drawLine = (ctx, fromPoint, toPoint) => {
 };
 
 export const getCursorClass = (tool) => {
-  const cursorMap = {
-    pen: 'penCursor',
-    highlighter: 'highlighterCursor',
-    eraser: 'eraserCursor'
-  };
-  return cursorMap[tool] || 'penCursor';
+  if (tool === 'eraser') return 'eraserCursor';
+  if (tool === 'highlighter') return 'highlighterCursor';
+  return 'penCursor';
 };

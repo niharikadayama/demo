@@ -1,9 +1,22 @@
 export const calculateCanvasSize = (video, container) => {
-  if (!video || !container || video.videoWidth === 0 || video.videoHeight === 0) {
+  if (!video || !container) {
+    return null;
+  }
+
+  // Check if video has valid dimensions
+  if (video.videoWidth === 0 || video.videoHeight === 0) {
+    console.warn('Video dimensions not ready yet');
     return null;
   }
 
   const containerRect = container.getBoundingClientRect();
+  
+  // Check if container has valid dimensions
+  if (containerRect.width <= 0 || containerRect.height <= 0) {
+    console.warn('Container dimensions not ready yet');
+    return null;
+  }
+
   const videoAspectRatio = video.videoWidth / video.videoHeight;
   const containerAspectRatio = containerRect.width / containerRect.height;
 
@@ -16,6 +29,10 @@ export const calculateCanvasSize = (video, container) => {
     displayHeight = containerRect.height;
     displayWidth = containerRect.height * videoAspectRatio;
   }
+
+  // Make sure we don't return zero or negative dimensions
+  displayWidth = Math.max(1, Math.floor(displayWidth));
+  displayHeight = Math.max(1, Math.floor(displayHeight));
 
   const scaleX = displayWidth / video.videoWidth;
   const scaleY = displayHeight / video.videoHeight;
@@ -39,7 +56,8 @@ export const getMousePosition = (event, canvas) => {
 };
 
 export const clearCanvas = (canvas) => {
-  if (!canvas) return;
+  if (!canvas || canvas.width <= 0 || canvas.height <= 0) return;
+  
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 };

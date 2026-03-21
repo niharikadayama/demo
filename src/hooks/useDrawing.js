@@ -4,7 +4,7 @@ import { setDrawingState } from '../store/actions';
 import { getMousePosition } from '../utils/canvasUtils';
 import { setupDrawingContext, drawLine } from '../utils/drawingUtils';
 
-export const useDrawing = (canvasRef) => {
+export const useDrawing = (canvasRef, onDrawingComplete) => {
   const dispatch = useDispatch();
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef(null);
@@ -46,7 +46,11 @@ export const useDrawing = (canvasRef) => {
     isDrawingRef.current = false;
     dispatch(setDrawingState(false));
     lastPointRef.current = null;
-  }, [dispatch]);
+    
+    if (onDrawingComplete) {
+      onDrawingComplete();
+    }
+  }, [dispatch, onDrawingComplete]);
 
   return {
     startDrawing,

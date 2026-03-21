@@ -13,6 +13,9 @@ const store = configureStore({
       serializableCheck: {
         ignoredActions: ['SCREEN_SHARE_SUCCESS'],
         ignoredPaths: ['screenShare.stream'],
+        ignoredActionPaths: [
+          'payload',
+        ],
       },
     }).concat(sagaMiddleware),
   devTools: process.env.NODE_ENV !== 'production',

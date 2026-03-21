@@ -139,6 +139,49 @@
   color: var(--color-gray-light);
 }
 
+.historyControls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.historyBtn {
+  flex: 1;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  background: var(--color-dark-light);
+  color: white;
+  font-size: var(--font-size-sm);
+}
+
+.historyBtn:hover:not(:disabled) {
+  background: var(--color-dark-lighter);
+}
+
+.historyBtn:disabled {
+  background: var(--color-gray);
+  color: var(--color-gray-light);
+}
+
+.exportBtn {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  background: var(--color-success);
+  color: white;
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+.exportBtn:hover {
+  background: var(--color-success-dark);
+}
+
+.exportBtn:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 768px) {
   .toolPanel {
     width: 100%;

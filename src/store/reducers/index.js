@@ -77,6 +77,8 @@ const canvasSlice = createSlice({
     scale: 1,
     dimensions: { width: 0, height: 0 },
     annotations: [],
+    history: [],
+    historyStep: -1, 
   },
   reducers: {
     updateScale: (state, action) => {
@@ -87,6 +89,27 @@ const canvasSlice = createSlice({
     },
     clearAnnotations: (state) => {
       state.annotations = [];
+      state.history = [];
+      state.historyStep = -1;
+    },
+    addToHistory: (state, action) => {
+      state.history = state.history.slice(0, state.historyStep + 1);
+      state.history.push(action.payload);
+      state.historyStep += 1;
+      if (state.history.length > 20) {
+        state.history = state.history.slice(1);
+        state.historyStep = 19;
+      }
+    },
+    undo: (state) => {
+      if (state.historyStep > 0) {
+        state.historyStep -= 1;
+      }
+    },
+    redo: (state) => {
+      if (state.historyStep < state.history.length - 1) {
+        state.historyStep += 1;
+      }
     },
   },
 });
