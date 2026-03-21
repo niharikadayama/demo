@@ -4,7 +4,7 @@ import store from "./store";
 import ScreenShareContainer from "./components/ScreenShareContainer/ScreenShareContainer";
 import ToolPanel from "./components/ToolPanel/ToolPanel";
 import ControlBar from "./components/ControlBar/ControlBar";
-import "./styles/app.css";
+import "./styles/App.css";
 
 function App() {
   const screenShareRef = useRef(null);
