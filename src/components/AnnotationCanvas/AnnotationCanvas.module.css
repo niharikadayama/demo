@@ -1,0 +1,26 @@
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+  border: 2px solid transparent;
+  transition: border-color var(--transition-fast);
+}
+
+.canvas.drawingMode {
+  pointer-events: auto;
+  border-color: var(--color-primary);
+}
+
+.canvas.eraserCursor {
+  cursor: crosshair;
+}
+
+.canvas.penCursor {
+  cursor: crosshair;
+}
+
+.canvas.highlighterCursor {
+  cursor: crosshair;
+}

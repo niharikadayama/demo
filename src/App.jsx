@@ -1,58 +1,41 @@
-import { useEffect, useRef, useState } from "react";
-import "./App.css";
+import React from "react";
+import { Provider } from "react-redux";
+import store from "./store";
+import ScreenShareContainer from "./components/ScreenShareContainer/ScreenShareContainer";
+import ToolPanel from "./components/ToolPanel/ToolPanel";
+import ControlBar from "./components/ControlBar/ControlBar";
+import "./styles/app.css";
 
 function App() {
-  const [text, setText] = useState("");
-  const [data, setData] = useState();
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleText = (e) => {
-    setText(e.target.value);
-  };
-
-  const handleClear = () => {
-    setText("");
-    setData([]);
-  };
-
-  useEffect(() => {
-    let timeout;
-    if (text?.length >= 2) {
-      setIsLoading(true);
-      timeout = setTimeout(() => {
-        fetch(`https://dummyjson.com/products/search?q=${text}`).then(
-          (data) => {
-            data.json().then((json) => {
-              setData(json);
-              setIsLoading(false);
-            });
-          },
-        );
-      }, 300);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [text]);
-
   return (
-    <>
-      <label>Search</label>
-      <input value={text} onChange={(e) => handleText(e)} />
-      <button onClick={handleClear}>Clear</button>
-      {isLoading ? (
-        <p>"Loading..."</p>
-      ) : (
-        <div>
-          {data?.products?.length === 0 ? (
-            <p>No product Found!!</p>
-          ) : (
-            data?.products?.map((item) => {
-              return <p>{item?.title}</p>;
-            })
-          )}
-        </div>
-      )}
-    </>
+    <Provider store={store}>
+      <div className="app">
+        <header
+          style={{
+            background: "var(--color-dark)",
+            color: "white",
+            padding: "var(--spacing-lg)",
+            textAlign: "center",
+          }}
+        >
+          <h1>Screen Share Annotation Tool</h1>
+        </header>
+        <main
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            minHeight: 0,
+          }}
+        >
+          <ControlBar />
+          <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
+            <ScreenShareContainer />
+            <ToolPanel />
+          </div>
+        </main>
+      </div>
+    </Provider>
   );
 }
 

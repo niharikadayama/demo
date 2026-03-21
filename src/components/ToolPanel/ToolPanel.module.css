@@ -1,0 +1,148 @@
+.toolPanel {
+  width: 300px;
+  background: var(--color-dark);
+  color: white;
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  border-left: 1px solid var(--color-dark-light);
+}
+
+.toolPanel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toolPanel::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+.toolPanel::-webkit-scrollbar-thumb {
+  background: var(--color-dark-light);
+  border-radius: 3px;
+}
+
+.toolPanel::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dark-lighter);
+}
+
+.disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--color-gray);
+}
+
+.toolGroup {
+  margin-bottom: var(--spacing-xl);
+}
+
+.toolGroup h3 {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-light);
+  font-size: var(--font-size-base);
+  border-bottom: 1px solid var(--color-dark-light);
+  padding-bottom: var(--spacing-sm);
+}
+
+.toggleBtn {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  background: var(--color-dark-light);
+  color: white;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.toggleBtn:hover {
+  background: var(--color-dark-lighter);
+}
+
+.toggleBtn.active {
+  background: var(--color-danger);
+}
+
+.toggleBtn.active:hover {
+  background: var(--color-danger-dark);
+}
+
+.toolButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  background: var(--color-dark-light);
+  color: white;
+  font-size: var(--font-size-sm);
+}
+
+.toolButton:hover {
+  background: var(--color-dark-lighter);
+}
+
+.toolButton.active {
+  background: var(--color-primary);
+}
+
+.toolButton.active:hover {
+  background: var(--color-primary-dark);
+}
+
+.toolIcon {
+  font-size: var(--font-size-base);
+}
+
+.colorGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.colorButton {
+  width: 100%;
+  height: 30px;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius);
+  transition: border-color var(--transition-fast);
+}
+
+.colorButton:hover {
+  border-color: var(--color-light);
+}
+
+.colorButton.active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.colorPicker {
+  width: 100%;
+  height: 40px;
+  border-radius: var(--border-radius);
+}
+
+.widthSlider {
+  width: 100%;
+  margin-bottom: var(--spacing-sm);
+}
+
+.widthDisplay {
+  display: block;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-light);
+}
+
+@media (max-width: 768px) {
+  .toolPanel {
+    width: 100%;
+    max-height: 200px;
+    order: -1;
+  }
+}
