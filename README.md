@@ -1,5 +1,5 @@
 
-There you go! That's the complete README file. Copy and paste this entire thing into your `README.md` file at the root of your project.# Screen Share Annotation Tool
+# Screen Share Annotation Tool
 
 A frontend-only screen sharing application that allows users to share their screen and annotate over it in real time using a canvas overlay. Built with React, Redux, and modern web APIs.
 
@@ -10,7 +10,6 @@ A frontend-only screen sharing application that allows users to share their scre
 - **Drawing Tools**: Pen, highlighter, and eraser with customizable colors and stroke width
 - **Undo/Redo**: Full drawing history with keyboard shortcuts (Ctrl+Z, Ctrl+Y)
 - **Export Functionality**: Save annotated frames as PNG images or copy to clipboard
-- **Responsive Design**: Works across different screen sizes with proper scaling
 
 ## Tech Stack
 
@@ -31,13 +30,13 @@ A frontend-only screen sharing application that allows users to share their scre
 ### Installation
 
 1. Clone or download the project
-<pre> ```cd demo``` </pre>
+```cd demo``` 
 
 2. Install dependencies
-<pre> ```npm install``` </pre>
+```npm install```
 
 3. Start the development server
-<pre> ```npm run dev``` </pre>
+```npm run dev```
 
 4. Open your browser and navigate to http://localhost:5173
 
@@ -188,7 +187,5 @@ While the assignment mentioned Webpack, Vite provides the same capabilities with
 
 ## Future Enhancements
 
-- Shape tools (rectangle, arrow, text)
-- Temporary annotations with fade effects
 - Annotation collaboration (requires backend)
 - Mobile device support improvements
