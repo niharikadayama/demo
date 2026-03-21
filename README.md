@@ -190,6 +190,8 @@ While the assignment mentioned Webpack, Vite provides the same capabilities with
 - Annotation collaboration (requires backend)
 - Mobile device support improvements
 
+Vercel url : https://genea-assignment.vercel.app/
+
 <img width="1023" height="782" alt="Screenshot 2026-03-21 at 3 40 40 PM" src="https://github.com/user-attachments/assets/38e8702c-1d28-4d96-8445-bd104d0d742d" />
 
 <img width="1090" height="796" alt="Screenshot 2026-03-21 at 3 56 15 PM" src="https://github.com/user-attachments/assets/b1706d09-ae45-4d71-b54d-c65c91df9e88" />
