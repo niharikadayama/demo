@@ -10,6 +10,9 @@ function* startScreenShareSaga() {
 }
 
 function getDisplayMedia() {
+  if (!navigator.mediaDevices?.getDisplayMedia) {
+    return Promise.reject(new Error('Screen sharing is not supported on this device. Please use a desktop browser.'));
+  }
   return navigator.mediaDevices.getDisplayMedia({
     video: {
       mediaSource: 'screen',
